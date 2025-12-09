@@ -1,0 +1,19 @@
+{% extends 'wishes/base.html' %}
+
+{% block title %}All Birthday Messages{% endblock %}
+
+{% block content %}
+<h2>All Birthday Wishes 💌</h2>
+
+<div class="grid">
+    {% for msg in messages %}
+        <article class="card">
+            <h3>{{ msg.title }}</h3>
+            <p>{{ msg.message|linebreaksbr }}</p>
+            <p class="from">– {{ msg.from_name }}</p>
+        </article>
+    {% empty %}
+        <p>No messages yet. Add some in the admin panel.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'wishes/base.html' %}
+
+{% block title %}Happy Birthday, {{ receiver_name }}!{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h2>Happy Birthday, {{ receiver_name }} 💖</h2>
+    <p>
+        Today is all about you. Scroll through the messages, memories, and little
+        letters I wrote just for you.
+    </p>
+
+    {% if special %}
+        <div class="highlight-card">
+            <h3>Special message for you ✨</h3>
+            <p>{{ special.message|linebreaksbr }}</p>
+            <p class="from">– {{ special.from_name }}</p>
+        </div>
+    {% endif %}
+</section>
+
+<!-- NEW: extra home messages -->
+{% if home_messages %}
+    <section class="extra-messages">
+        <h2>Some little notes just for you 💌</h2>
+        <div class="grid">
+            {% for msg in home_messages %}
+                <article class="card">
+                    <h3>{{ msg.title }}</h3>
+                    <p>{{ msg.message|linebreaksbr }}</p>
+                    <p class="from">– {{ msg.from_name }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

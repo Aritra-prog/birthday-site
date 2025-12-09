@@ -1,0 +1,16 @@
+{% extends 'wishes/base.html' %}
+
+{% block title %}A Letter Just For You{% endblock %}
+
+{% block content %}
+<h2>A Letter Just For You 💝</h2>
+
+{% if special %}
+    <article class="special-letter">
+        <p>{{ special.message|linebreaksbr }}</p>
+        <p class="from">– {{ special.from_name }}</p>
+    </article>
+{% else %}
+    <p>No special letter yet. Mark one message as "special" in admin.</p>
+{% endif %}
+{% endblock %}
